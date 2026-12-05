@@ -33,13 +33,51 @@
 
 Scenarios UAT-05 and UAT-07 are expected to fail until BUG-002 and BUG-003 are fixed. They should be run on the build that contains those fixes.
 
-## Issue log template
+## UAT dry run on v1.0: results (simulated)
+
+Before handing v1.0 to the client, QA ran a dry run of every scenario, playing the role of each user. The participants and decisions below are **simulated** (FieldTrack is a demo system), but every result reflects how the v1.0 build actually behaved in testing.
+
+| Scenario | Result | Notes |
+| --- | --- | --- |
+| UAT-01 A day in the field | Pass, with issue #1 | All three records synced. Reopening the browser while offline was not possible. |
+| UAT-02 A mistake corrected | Pass | Correction saved; report updated |
+| UAT-03 Same session entered twice | Pass, with issue #4 | Duplicate flagged as Conflict; nobody knows what to do next |
+| UAT-04 Monthly partner review | Pass | Only own partner's data shown; totals matched the paper records |
+| UAT-05 Quarterly progress review | **Fail** | Khulna showed "Infinity%" and "On track" (issue #2) |
+| UAT-06 Donor report | Pass | Report totals matched the records exactly |
+| UAT-07 Audit question | **Fail** | A change to notes was missing from the audit trail (issue #3) |
+| UAT-08 Wrong door | Pass | Access denied |
+
+### Issue log
 
 | # | Scenario | What happened | Expected | Severity (participant's view) | Logged as | Decision |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | BUG-… / change request / not an issue | |
+| 1 | UAT-01 | Field officer closed the browser in the field and could not reopen the app until back online | App opens without signal | High | Change request (RR-01) | Product owner to decide before field roll-out |
+| 2 | UAT-05 | Khulna (no target) showed "Infinity%" and "On track" | "N/A", no status | High | BUG-002 | Must fix before release |
+| 3 | UAT-07 | Edited notes on R-1 did not appear in the audit trail | Every change logged | High | BUG-003 | Must fix before release |
+| 4 | UAT-03 | A conflicting record is flagged, but there is no way to resolve it in the app | Clear next step for the user | Medium | Change request (RR-02) | Next release; written interim process for partners |
+| 5 | UAT-01 | Officer typed participant numbers in Bangla digits (১২) and got an error | Bangla digits accepted | Low | Change request | BA to review |
+| 6 | UAT-02 | Switching user mid-entry cleared a half-typed record without warning | Warn before discarding | Low | Change request | Next release |
 
-## Sign-off
+### Sign-off
+
+| Role | Name | Decision | Conditions | Date |
+| --- | --- | --- | --- | --- |
+| Programme Manager | Simulated participant | **Reject** | Fix BUG-002 and BUG-003, then re-run UAT-05 and UAT-07 | Dry run |
+| Partner representative | Simulated participant | Accept with conditions | Agree a written process for conflicting records (issue #4) | Dry run |
+| Product owner | Simulated participant | **Reject** | Same as above, plus a decision on offline start (issue #1) before field roll-out | Dry run |
+
+**Outcome:** v1.0 is not accepted. UAT-05 and UAT-07 will be re-run on the build that fixes BUG-002 and BUG-003. This matches the recommendation in the [test summary report](08-test-summary-report.md).
+
+## Blank templates (for the client's UAT round)
+
+**Issue log**
+
+| # | Scenario | What happened | Expected | Severity (participant's view) | Logged as | Decision |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | BUG-… / change request / not an issue | |
+
+**Sign-off**
 
 | Role | Name | Decision (Accept / Accept with conditions / Reject) | Conditions | Date |
 | --- | --- | --- | --- | --- |
