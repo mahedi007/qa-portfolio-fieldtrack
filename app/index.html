@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FieldTrack MIS (demo) — system under test</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>FieldTrack MIS <span class="tag">demo</span></h1>
+    <p class="sub">A small field data-collection system built only as a test target for this QA portfolio.</p>
+    <div class="bar">
+      <label for="user">Signed in as</label>
+      <select id="user">
+        <option value="fo_shapla">Field Officer — Shapla Foundation</option>
+        <option value="pm_shapla">Partner Manager — Shapla Foundation</option>
+        <option value="pm_padma">Partner Manager — Padma Trust</option>
+        <option value="prog_mgr">Programme Manager — all partners</option>
+      </select>
+      <span id="net-status" class="net"></span>
+      <span>Pending sync: <strong id="pending-count">0</strong></span>
+      <button id="sync" type="button">Sync now</button>
+      <button id="reset" type="button" class="ghost">Reset demo data</button>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+  </header>
+
+  <nav>
+    <button data-view="entry" class="tab">Data entry</button>
+    <button data-view="records" class="tab">Records</button>
+    <button data-view="dashboard" class="tab">Indicators</button>
+    <button data-view="report" class="tab">Report</button>
+    <button data-view="audit" class="tab">Audit trail</button>
+  </nav>
+
+  <main>
+    <section id="view-entry" class="view">
+      <h2 id="form-title">New activity record</h2>
+      <form id="record-form" novalidate>
+        <input type="hidden" id="edit-id">
+        <div class="grid">
+          <label>Activity date <input type="date" id="date"></label>
+          <label>District
+            <select id="district">
+              <option value="">Select…</option>
+              <option>Dhaka</option><option>Sylhet</option><option>Rangpur</option><option>Khulna</option>
+            </select>
+          </label>
+          <label>Activity type
+            <select id="activity">
+              <option value="">Select…</option>
+              <option>Training</option><option>Awareness Session</option><option>Health Camp</option>
+            </select>
+          </label>
+          <label>Partner <input id="partner" readonly></label>
+          <label>Male participants <input id="male" inputmode="numeric"></label>
+          <label>Female participants <input id="female" inputmode="numeric"></label>
+          <label>Total participants <input id="total" readonly></label>
+          <label>Contact phone (optional) <input id="phone" placeholder="01XXXXXXXXX"></label>
+        </div>
+        <label class="full">Notes (max 250 characters) <textarea id="notes" rows="3"></textarea></label>
+        <ul id="errors"></ul>
+        <button id="submit" type="submit">Save record</button>
+        <button id="cancel-edit" type="button" class="ghost" hidden>Cancel edit</button>
+      </form>
+    </section>
+
+    <section id="view-records" class="view">
+      <h2>Records</h2>
+      <div class="table-wrap"><table id="records-table">
+        <thead><tr><th>ID</th><th>Date</th><th>District</th><th>Partner</th><th>Activity</th><th>Male</th><th>Female</th><th>Total</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <section id="view-dashboard" class="view">
+      <h2>Indicators: participants reached vs target</h2>
+      <div class="table-wrap"><table id="dashboard-table">
+        <thead><tr><th>District</th><th>Target</th><th>Achieved</th><th>Achievement</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <section id="view-report" class="view">
+      <h2>Participants report (synced records)</h2>
+      <div class="table-wrap"><table id="report-table">
+        <thead><tr><th>Partner</th><th>Records</th><th>Participants</th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><th>Total</th><th id="report-records">0</th><th id="report-total">0</th></tr></tfoot>
+      </table></div>
+    </section>
+
+    <section id="view-audit" class="view">
+      <h2>Audit trail</h2>
+      <div class="table-wrap"><table id="audit-table">
+        <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Record</th><th>Changes</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <p id="denied" class="denied" hidden>You do not have access to this page.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

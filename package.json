@@ -1,0 +1,15 @@
+{
+  "name": "qa-portfolio-fieldtrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA portfolio: manual test artefacts and Playwright automation for a demo field data-collection MIS",
+  "scripts": {
+    "start": "node scripts/serve.js 4173",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
